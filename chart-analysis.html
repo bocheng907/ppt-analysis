@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>圖表分析</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    overflow: hidden;
+    background: #fff7f2;
+}
+
+/* 投影片 */
+.slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    padding: 40px;
+    box-sizing: border-box;
+    position: relative;
+    background: linear-gradient(135deg, #fff7f2, #ffe9dd);
+}
+
+.active {
+    display: block;
+}
+
+/* 可愛背景泡泡 */
+.circle1, .circle2 {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.circle1 {
+    width: 300px;
+    height: 300px;
+    background: #ffe0cc;
+    top: -100px;
+    left: -100px;
+}
+
+.circle2 {
+    width: 200px;
+    height: 200px;
+    background: #ffd6cc;
+    bottom: -80px;
+    right: -80px;
+}
+
+/* 標題 */
+.title {
+    font-size: 36px;
+    color: #ff6b3d;
+    font-weight: bold;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 表格 */
+.table-box {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 2px solid #333;
+    padding: 15px;
+}
+
+th {
+    background: #ffe0cc;
+    font-size: 18px;
+}
+
+td {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* 可愛標籤 */
+.tag {
+    display: inline-block;
+    background: #ffcab0;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* 頁碼 */
+.page {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    color: #888;
+}
+
+/* 小提示 */
+.hint {
+    position: absolute;
+    bottom: 20px;
+    left: 30px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 第一頁 -->
+<div class="slide active">
+<div class="circle1"></div>
+<div class="circle2"></div>
+
+<div class="title">📊 圖表分析</div>
+
+<div class="table-box">
+<table>
+<tr>
+<th>圖表類型</th>
+<th>分析面向</th>
+<th>預期發現</th>
+</tr>
+
+<tr>
+<td>📊 長條圖</td>
+<td>景點人數分析<br><span class="tag">熱門景點</span></td>
+<td>選出南投遊客最多的6～8個景點，作為主要分析對象</td>
+</tr>
+
+<tr>
+<td>📈 折線圖</td>
+<td>時間與遊客變化<br><span class="tag">災害時間</span></td>
+<td>觀察災害發生前後，遊客人數是否出現明顯波動</td>
+</tr>
+
+<tr>
+<td>🔥 熱度圖</td>
+<td>受影響程度<br><span class="tag">敏感度</span></td>
+<td>比較各景點在災前與災後的變化，找出影響較大的景點</td>
+</tr>
+
+</table>
+</div>
+
+<div class="hint">👉 按 → 下一頁</div>
+<div class="page">1 / 2</div>
+</div>
+
+<!-- 第二頁 -->
+<div class="slide">
+<div class="circle1"></div>
+<div class="circle2"></div>
+
+<div class="title">📊 圖表分析</div>
+
+<div class="table-box">
+<table>
+<tr>
+<th>圖表類型</th>
+<th>分析面向</th>
+<th>預期發現</th>
+</tr>
+
+<tr>
+<td>📉 雙軸圖</td>
+<td>復原能力<br><span class="tag">關鍵分析</span></td>
+<td>分析災害後遊客恢復到原本水準所需的時間</td>
+</tr>
+
+<tr>
+<td>🗺️ 地圖分析</td>
+<td>風險區域<br><span class="tag">空間分析</span></td>
+<td>找出位於土石流高風險區的觀光景點</td>
+</tr>
+
+<tr>
+<td>📊 堆疊圖</td>
+<td>地區比較<br><span class="tag">不同類型</span></td>
+<td>比較不同地區在災害中的受影響程度與恢復速度</td>
+</tr>
+
+<tr>
+<td>🌧️ 散佈圖</td>
+<td>降雨分析<br><span class="tag">關聯性</span></td>
+<td>分析降雨量與遊客人數下降之間的關係</td>
+</tr>
+
+</table>
+</div>
+
+<div class="hint">👉 按 ← 上一頁</div>
+<div class="page">2 / 2</div>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "ArrowRight") {
+        slides[current].classList.remove("active");
+        current = (current + 1) % slides.length;
+        slides[current].classList.add("active");
+    }
+    if (e.key === "ArrowLeft") {
+        slides[current].classList.remove("active");
+        current = (current - 1 + slides.length) % slides.length;
+        slides[current].classList.add("active");
+    }
+});
+</script>
+
+</body>
+</html>
